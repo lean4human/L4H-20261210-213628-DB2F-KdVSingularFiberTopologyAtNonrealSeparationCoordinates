@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality of the discriminant excludes a base point from the region and leaves it eligible for the full level set.",
+      "clause": "phase-and-region",
+      "conclusion": "The Lean region tests the same strict inequality on the first two coordinates of each phase point.",
+      "definitions": "The negative discriminant of the monic characteristic quadratic defines the nonreal conjugate region.",
+      "dependencies": "Section 4.1 gives the companion matrix and separating eigenvalues. The complex case of Section 4.2 supplies the strict sign.",
+      "hypotheses": "Membership in the open region is required for the critical point selecting the fiber in both classifications.",
+      "nonvacuity": "The open condition holds when the first base coordinate is zero and the second is positive.",
+      "quantifiers": "The domain contains every real quadruple of two base coordinates followed by the two conjugate momenta.",
+      "scope_and_credit": "This is the real phase space with nonreal separation coordinates identified by Bolsinov, Konyaev, and Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reduction by a monic quadratic is defined at repeated eigenvalues and yields polynomial coefficients there.",
+      "clause": "potential-remainder",
+      "conclusion": "The remainder coefficients agree with the coefficients of the identity matrix and of the companion matrix, in that order.",
+      "definitions": "The reduction step multiplies a linear remainder by the variable and adds the next coefficient, storing constant before linear.",
+      "dependencies": "The characteristic relation identifies the matrix identity with the remainder identity. No division by the discriminant occurs.",
+      "hypotheses": "The characteristic quadratic is monic and the denominator polynomial is one in Section 4.2.",
+      "nonvacuity": "The initial constant one and five successive coefficients cover all real monic quintics.",
+      "quantifiers": "Every choice of five real coefficients determines one monic quintic through Horner evaluation.",
+      "scope_and_credit": "The polynomial potential is the original KdV specialization in Sections 4.1 and 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reduction and kinetic terms are polynomial at the discriminant boundary, so the formula defines the map there.",
+      "clause": "momentum-map",
+      "conclusion": "Both factors of one half and the coefficient given by z minus the square of w match the source. The potential signs and component order also agree.",
+      "definitions": "The first component is the first kinetic expression plus the linear remainder coefficient. The second is the second kinetic expression minus the constant.",
+      "dependencies": "The kinetic expressions and potential signs come from Section 4.1. The constant denominator comes from Section 4.2.",
+      "hypotheses": "Both kinetic forms use the stated real canonical cotangent coordinates.",
+      "nonvacuity": "Every allowed coefficient vector yields a smooth momentum map on the whole real domain.",
+      "quantifiers": "The map acts on every real phase point for each real monic quintic.",
+      "scope_and_credit": "The construction is the authors’ KdV momentum map in their order of integrals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Discriminant-zero critical points cannot trigger the conditional classification. The full fiber may pass through that boundary.",
+      "clause": "critical-point",
+      "conclusion": "For a smooth map into a real plane, failure of surjectivity is precisely rank less than two.",
+      "definitions": "Criticality is failure of surjectivity of the real differential into the two-dimensional real value space.",
+      "dependencies": "The polynomial formula ensures differentiability. Problem 11 specifies the momentum map and open region. Its question about a nonreal multiple root supplies the separation polynomial as context for the classification.",
+      "hypotheses": "The predicate requires membership in the open nonreal region as well as failure of surjectivity.",
+      "nonvacuity": "For the quintic obtained by multiplying the variable by the square of its square plus one, the base coordinates zero and one with both momenta zero give a critical point in the open region.",
+      "quantifiers": "The critical condition is evaluated at each admissible real phase point for the given polynomial.",
+      "scope_and_credit": "The predicate takes the points named in Problem 11 as inputs to the first sentence of Problem 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real-spectrum and zero-discriminant points of that same level remain inside the full fiber.",
+      "clause": "full-fiber",
+      "conclusion": "Equality of ordered pairs imposes both integrals at once, giving the full common level containing the chosen point.",
+      "definitions": "The fiber is the set of all real phase points with that value, with the induced topology.",
+      "dependencies": "The momentum map is globally defined by the polynomial formulas, allowing the full inverse image.",
+      "hypotheses": "The point used to select the value satisfies the stated rank and strict spectral conditions.",
+      "nonvacuity": "The selected critical point belongs to the fiber at its own momentum-map value.",
+      "quantifiers": "For each selected critical point the target fixes the value given by the momentum map at that point.",
+      "scope_and_credit": "The first sentence of Problem 12 asks for the singular fiber containing the points located by Problem 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origins are identified once. Each of the two planes is closed in the union and retains its ordinary topology.",
+      "clause": "plane-union",
+      "conclusion": "The two coordinate planes intersect at their common origin, which gives the one-point identification stated in the manuscript.",
+      "definitions": "The model is the union of two coordinate planes in the product of two real planes, with its subspace topology.",
+      "dependencies": "The finite closed cover by the two coordinate planes gives the same topology as gluing the two planes at their origins.",
+      "hypotheses": "Each zero in the displayed union is the zero vector in the corresponding real plane.",
+      "nonvacuity": "The model has two nonempty planes and a common point, as required for the claimed singular level.",
+      "quantifiers": "The same explicit topological model is used at every critical value reached in the nonreal region.",
+      "scope_and_credit": "Bolsinov, Konyaev, and Matveev ask for the topology of the singular fiber. The union of coordinate planes states the specific topology to be established in the registered proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full classification covers the discriminant boundary. The restricted classification takes the open intersection with the inherited topology.",
+      "clause": "topology-of-both-spaces",
+      "conclusion": "Lean requires existence of a homeomorphism for each space to the union of the coordinate planes meeting at their origins.",
+      "definitions": "The first domain is the full fiber. The second domain is the intersection of that fiber with the open nonreal region.",
+      "dependencies": "The topology obligations require deriving a nonreal double root from the differential condition, then identifying the two parts of the level set and their common point with the inherited topology.",
+      "hypotheses": "The two claims use the same critical point and the same momentum-map value.",
+      "nonvacuity": "For the quintic obtained by multiplying the variable by the square of its square plus one, the base coordinates zero and one with both momenta zero give a critical point in the open region.",
+      "quantifiers": "For every real coefficient vector and every phase point meeting the critical condition, both homeomorphism claims are required.",
+      "scope_and_credit": "The first sentence asks for the static topology. The second sentence separately asks about degenerating nearby regular fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated real roots do not satisfy this extra assumption. The classification for general real monic quintics remains applicable when its premise holds.",
+      "clause": "distinct-real-roots",
+      "conclusion": "The last conjunct states absence of the specified critical points under the five-root assumption.",
+      "definitions": "A strictly increasing list on five finite indices of real zeros expresses five distinct real roots, since any five can be sorted.",
+      "dependencies": "The exclusion requires linking nonreal criticality to a double root and using the distinct real roots of the quintic to constrain the real zeros of its second derivative through Rolle’s theorem.",
+      "hypotheses": "The extra assumption in this conjunct concerns roots of the coefficient polynomial used in the real-case calculation.",
+      "nonvacuity": "Real monic quintics with five distinct real roots exist, for example the product of the five linear factors at consecutive integers.",
+      "quantifiers": "For every real monic quintic having the indicated roots, the conclusion rules out every real critical point in the nonreal region.",
+      "scope_and_credit": "The authors state the root assumption in the real calculation. The manuscript explicitly covers carrying that assumption into the complex question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d10a62b7aad7efc1611d90eb807a2181d8d5cab7b25e2508e3a7821b7f2e0cb2",
+  "repository": "lean4human/L4H-20261210-213628-DB2F-KdVSingularFiberTopologyAtNonrealSeparationCoordinates",
+  "reviewer_operation": "site-review-kuGryP3c4u15DHzbOwd3Q0Oesnq2zdBPlJNvEZbxRas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The selected source question is the full first sentence of Problem 12. Every eligible real critical point of the momentum map from Problem 11 selects its complete singular level. The target also classifies the restriction to the nonreal region indicated in the heading and treats the five-distinct-real-root assumption from the real-case calculation by excluding the specified critical points. The separate second sentence asks about nearby regular values and is recorded at its own source locator.",
+  "source_digest": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d",
+  "target_id": "proposition"
+}

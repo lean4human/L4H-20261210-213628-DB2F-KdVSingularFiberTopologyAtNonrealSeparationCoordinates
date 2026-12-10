@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work on the real cotangent bundle $T^*\\mathbb R^2$ with coordinates $p=(w,z,p_w,p_z)$. Set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nQ_{w,z}(\\lambda)=\\lambda^2+w\\lambda+z,\\qquad\nU=\\{p:w^2-4z<0\\}.\n$$\nOn $U$ the roots of $Q_{w,z}$ are nonreal complex conjugates. The KdV case has $m(\\lambda)=1$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree five. Define the potentials by $c(M)=g_1 M+g_2 I$, equivalently by the remainder $c\\bmod Q_{w,z}=g_1\\lambda+g_2$.",
+      "id": "phase-and-region",
+      "lean_fragment": "let complexRegion : Set (ℝ × ℝ × ℝ × ℝ) :=\n  {p | p.1 ^ 2 - 4 * p.2.1 < 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $U$ the roots of $Q_{w,z}$ are nonreal complex conjugates. The KdV case has $m(\\lambda)=1$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree five. Define the potentials by $c(M)=g_1 M+g_2 I$, equivalently by the remainder $c\\bmod Q_{w,z}=g_1\\lambda+g_2$.",
+      "id": "potential-remainder",
+      "lean_fragment": "let step : ℝ → ℝ → (ℝ × ℝ) → ℝ → (ℝ × ℝ) :=\n  fun w z r a => (a - z * r.2, r.1 - w * r.2)\nlet evalQuintic : (Fin 5 → ℝ) → ℝ → ℝ :=\n  fun a x => ((((x + a 4) * x + a 3) * x + a 2) * x + a 1) * x + a 0\nlet momentum : (Fin 5 → ℝ) → (ℝ × ℝ × ℝ × ℝ) → (ℝ × ℝ) :=\n  fun a p =>\n    let w := p.1\n    let z := p.2.1\n    let pw := p.2.2.1\n    let pz := p.2.2.2\n    let rem := [a 4, a 3, a 2, a 1, a 0].foldl (step w z) (1, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nh_0&=\\tfrac12(2p_wp_z+wp_z^2),&\nf_0&=\\tfrac12(-p_w^2-2wp_wp_z+(z-w^2)p_z^2),\\\\\nh&=h_0+g_1,& f&=f_0-g_2 .\n\\end{aligned}\n$$",
+      "id": "momentum-map",
+      "lean_fragment": "let momentum : (Fin 5 → ℝ) → (ℝ × ℝ × ℝ × ℝ) → (ℝ × ℝ) :=\n  fun a p =>\n    let w := p.1\n    let z := p.2.1\n    let pw := p.2.2.1\n    let pz := p.2.2.2\n    let rem := [a 4, a 3, a 2, a 1, a 0].foldl (step w z) (1, 0)\n    ((2 * pw * pz + w * pz ^ 2) / 2 + rem.2,\n      (-(pw ^ 2) - 2 * w * pw * pz + (z - w ^ 2) * pz ^ 2) / 2 - rem.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\Phi(p)=(h(p),f(p))$ and, for $(E,J)\\in\\mathbb R^2$, $P_{E,J}(\\lambda)=\\lambda E-J-c(\\lambda)$. The points referred to from Problem 11 are exactly the points $p\\in U$ with $\\operatorname{rank}d\\Phi_p<2$. Each full common level is taken in $T^*\\mathbb R^2$, with its portion over $U$ given by intersection with $U$.",
+      "id": "critical-point",
+      "lean_fragment": "let criticalOverComplex : (Fin 5 → ℝ) → (ℝ × ℝ × ℝ × ℝ) → Prop :=\n  fun a p => p ∈ complexRegion ∧ ¬ Function.Surjective (fderiv ℝ (momentum a) p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the topology of every singular fiber of the KdV momentum map $\\Phi=(h,f)$ that contains a critical point lying over the region $w^2-4z<0$, as asked in the first sentence of Problem 12. Thus for each such point $p$ and its value $v=\\Phi(p)$, determine the homeomorphism type of $\\Phi^{-1}(v)$ with the subspace topology. Also describe its intersection with the nonreal-eigenvalue region, as the question appears under “The complex case.”",
+      "id": "full-fiber",
+      "lean_fragment": "let fiber : (Fin 5 → ℝ) → (ℝ × ℝ) → Set (ℝ × ℝ × ℝ × ℝ) :=\n  fun a v => {p | momentum a p = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The explicit classification to establish is that, for a real monic quintic $c$, both the full fiber and its part over $w^2-4z<0$ are homeomorphic to two copies of $\\mathbb R^2$ joined at one point. An explicit model is\n$$\n(\\mathbb R^2\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb R^2)\\ \\subseteq\\ \\mathbb R^2\\times\\mathbb R^2 .\n$$",
+      "id": "plane-union",
+      "lean_fragment": "let joinedPlanes : Set ((ℝ × ℝ) × (ℝ × ℝ)) :=\n  {x | x.1 = 0 ∨ x.2 = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The explicit classification to establish is that, for a real monic quintic $c$, both the full fiber and its part over $w^2-4z<0$ are homeomorphic to two copies of $\\mathbb R^2$ joined at one point. An explicit model is\n$$\n(\\mathbb R^2\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb R^2)\\ \\subseteq\\ \\mathbb R^2\\times\\mathbb R^2 .\n$$",
+      "id": "topology-of-both-spaces",
+      "lean_fragment": "(∀ a p, criticalOverComplex a p →\n  Nonempty (Homeomorph ↥(fiber a (momentum a p)) ↥joinedPlanes) ∧\n  Nonempty (Homeomorph ↥(fiber a (momentum a p) ∩ complexRegion) ↥joinedPlanes)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real-case calculation assumes that $c$ has five distinct real roots. The complex-case paragraph specifies the condition on $w,z$ and leaves the transfer of that root hypothesis implicit. The classification gives the general real-quintic statement and explicitly includes the five-real-root case.",
+      "id": "distinct-real-roots",
+      "lean_fragment": "(∀ a, (∃ roots : Fin 5 → ℝ, StrictMono roots ∧ ∀ i, evalQuintic a (roots i) = 0) →\n  ∀ p, ¬ criticalOverComplex a p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-292c896d43df3586d263d72b65ebaaa1e6e8b391",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a proof that both the full singular level and its part over the nonreal separation region are homeomorphic to two real planes joined at one point, and that these critical points cannot occur when the chosen quintic has five distinct real roots.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the topology question in the first sentence of Problem 12, Section 4.2, page 30 of arXiv:2611.39065v1 (28 November 2026), as an open research problem.",
+      "motivation": "The nonreal separation region can contain critical points of the KdV momentum map. The topology of their singular levels describes how the branches of the real level set meet.",
+      "statement": "Classify the topology of every singular fiber of the KdV momentum map $\\Phi=(h,f)$ that contains a critical point lying over the region $w^2-4z<0$, as asked in the first sentence of Problem 12. Thus for each such point $p$ and its value $v=\\Phi(p)$, determine the homeomorphism type of $\\Phi^{-1}(v)$ with the subspace topology. Also describe its intersection with the nonreal-eigenvalue region, as the question appears under “The complex case.”\n\nThe explicit classification to establish is that, for a real monic quintic $c$, both the full fiber and its part over $w^2-4z<0$ are homeomorphic to two copies of $\\mathbb R^2$ joined at one point. An explicit model is\n$$\n(\\mathbb R^2\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb R^2)\\ \\subseteq\\ \\mathbb R^2\\times\\mathbb R^2 .\n$$\nUnder the five-distinct-real-root assumption of the real-case calculation, establish that no critical point of the specified kind occurs.",
+      "title": "Topology of singular KdV fibers with nonreal separation coordinates"
+    },
+    "zh": {
+      "contribution": "待证命题要求证明完整奇异水平集及其复区部分均同胚于两张实平面在一点粘合的空间，并证明五次多项式有五个互异实根时所述临界点不存在。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev、Vladimir S. Matveev 在 arXiv:2611.39065v1（2026 年 11 月 28 日）第 4.2 节复区、第 30 页第 12 题第一句提出这一开放研究问题。",
+      "motivation": "非实分离坐标区域内可能出现 KdV 动量映射的临界点。研究这些临界点所在奇异水平集的拓扑，可以确定实相空间中水平集的分支怎样相接。",
+      "statement": "按第 12 题第一句的要求，对 KdV 动量映射 $\\Phi=(h,f)$ 的奇异纤维作拓扑分类。对每个位于 $w^2-4z<0$ 上方的临界点 $p$，令 $v=\\Phi(p)$，确定具有子空间拓扑的整个纤维 $\\Phi^{-1}(v)$ 的同胚型。题目置于“复情形”一段，也描述该纤维在非实特征值区域内的部分。\n\n要建立的具体分类如下。对实首一五次多项式 $c$，完整纤维及其在 $w^2-4z<0$ 上方的部分均同胚于两张 $\\mathbb R^2$ 各取一点后粘合所得的空间。该空间可显式表示为\n$$\n(\\mathbb R^2\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb R^2)\\ \\subseteq\\ \\mathbb R^2\\times\\mathbb R^2 .\n$$\n还需证明，在原文实区计算所取的五个互异实根条件下，这类临界点不存在。",
+      "title": "非实分离坐标处的 KdV 奇异纤维拓扑"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213628-DB2F-KdVSingularFiberTopologyAtNonrealSeparationCoordinates",
+  "review_scope": {
+    "boundary_cases": "The strict discriminant test excludes its zero set from the triggering condition and the restricted domain. The full level includes every phase point of that value, including the discriminant boundary.",
+    "correspondence": {
+      "conclusion": "The target asks for a homeomorphism from the full inverse image at the selected value and from its intersection with the open region to the union of two real planes meeting at one point. A separate conjunct asks for exclusion of these critical points when the quintic has five distinct real roots.",
+      "correspondence": "The signs of both integrals, the coordinate order, the rank condition, both fiber domains and the topology of the space agree between the bilingual publication and the frozen Lean statement.",
+      "definitions": "The frozen map uses the real canonical cotangent coordinates of Section 4.1 and the polynomial potential of the KdV case. The spectral test selects the open region described in Section 4.2.",
+      "hypotheses": "The general conditional claim ranges over real monic quintics and every critical phase point in the open nonreal region. The five-distinct-real-root condition is a separate premise for the exclusion claim.",
+      "reviewer": "site-review-kuGryP3c4u15DHzbOwd3Q0Oesnq2zdBPlJNvEZbxRas",
+      "scope": "The source is the first sentence of Problem 12. The second sentence independently concerns a family of nearby regular fibers and its degeneration. The manuscript makes the general and five-real-root readings of the original context explicit.",
+      "source_statement": "The first sentence of Problem 12 in Section 4.2 asks for the topology of singular fibers containing the critical points named in Problem 11."
+    },
+    "dependencies": "Sections 4.1 and 4.2 specify the real KdV system. Problem 11 supplies the critical point condition as the input to Problem 12. The topology and exclusion are the proposed conclusions of this registered proposition.",
+    "domains": "The phase space is the real cotangent bundle of the real plane. Only the separating eigenvalues are nonreal. Each level and each restricted level uses its subspace topology.",
+    "nonvacuity": "For the quintic obtained by multiplying the variable by the square of its square plus one, the base coordinates zero and one with both momenta zero give a critical point in the open region.",
+    "preparer": "site-publication-292c896d43df3586d263d72b65ebaaa1e6e8b391",
+    "reviewer": "site-review-kuGryP3c4u15DHzbOwd3Q0Oesnq2zdBPlJNvEZbxRas",
+    "source_sha256": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d",
+    "target_digest": "c2afe6abe7b41bf5cc3c60c18b2488bdcf6aa58f821f2fb2d1773e9412dde830"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.2, KdV, The complex case, Problem 12, first sentence, page 30",
+    "path": "README.md",
+    "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the topology question in the first sentence of Problem 12, Section 4.2, page 30 of arXiv:2611.39065v1 (28 November 2026), as an open research problem.",
+    "revision": "292c896d43df3586d263d72b65ebaaa1e6e8b391",
+    "sha256": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d"
+  },
+  "source_digest": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d",
+  "sources": {
+    "README.md": {
+      "sha256": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet step : ℝ → ℝ → (ℝ × ℝ) → ℝ → (ℝ × ℝ) :=\n  fun w z r a => (a - z * r.2, r.1 - w * r.2)\nlet evalQuintic : (Fin 5 → ℝ) → ℝ → ℝ :=\n  fun a x => ((((x + a 4) * x + a 3) * x + a 2) * x + a 1) * x + a 0\nlet momentum : (Fin 5 → ℝ) → (ℝ × ℝ × ℝ × ℝ) → (ℝ × ℝ) :=\n  fun a p =>\n    let w := p.1\n    let z := p.2.1\n    let pw := p.2.2.1\n    let pz := p.2.2.2\n    let rem := [a 4, a 3, a 2, a 1, a 0].foldl (step w z) (1, 0)\n    ((2 * pw * pz + w * pz ^ 2) / 2 + rem.2,\n      (-(pw ^ 2) - 2 * w * pw * pz + (z - w ^ 2) * pz ^ 2) / 2 - rem.1)\nlet complexRegion : Set (ℝ × ℝ × ℝ × ℝ) :=\n  {p | p.1 ^ 2 - 4 * p.2.1 < 0}\nlet criticalOverComplex : (Fin 5 → ℝ) → (ℝ × ℝ × ℝ × ℝ) → Prop :=\n  fun a p => p ∈ complexRegion ∧ ¬ Function.Surjective (fderiv ℝ (momentum a) p)\nlet fiber : (Fin 5 → ℝ) → (ℝ × ℝ) → Set (ℝ × ℝ × ℝ × ℝ) :=\n  fun a v => {p | momentum a p = v}\nlet joinedPlanes : Set ((ℝ × ℝ) × (ℝ × ℝ)) :=\n  {x | x.1 = 0 ∨ x.2 = 0}\n(∀ a p, criticalOverComplex a p →\n  Nonempty (Homeomorph ↥(fiber a (momentum a p)) ↥joinedPlanes) ∧\n  Nonempty (Homeomorph ↥(fiber a (momentum a p) ∩ complexRegion) ↥joinedPlanes)) ∧\n(∀ a, (∃ roots : Fin 5 → ℝ, StrictMono roots ∧ ∀ i, evalQuintic a (roots i) = 0) →\n  ∀ p, ¬ criticalOverComplex a p)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "c2afe6abe7b41bf5cc3c60c18b2488bdcf6aa58f821f2fb2d1773e9412dde830"
+  },
+  "target_id": "proposition"
+}
