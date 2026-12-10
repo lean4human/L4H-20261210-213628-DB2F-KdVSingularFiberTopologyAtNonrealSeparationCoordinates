@@ -16,12 +16,12 @@
         "en": {
           "statement": "Classify the topology of every singular fiber of the KdV momentum map $\\Phi=(h,f)$ that contains a critical point lying over the region $w^2-4z<0$, as asked in the first sentence of Problem 12. Thus for each such point $p$ and its value $v=\\Phi(p)$, determine the homeomorphism type of $\\Phi^{-1}(v)$ with the subspace topology. Also describe its intersection with the nonreal-eigenvalue region, as the question appears under “The complex case.”\n\nThe explicit classification to establish is that, for a real monic quintic $c$, both the full fiber and its part over $w^2-4z<0$ are homeomorphic to two copies of $\\mathbb R^2$ joined at one point. An explicit model is\n$$\n(\\mathbb R^2\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb R^2)\\ \\subseteq\\ \\mathbb R^2\\times\\mathbb R^2 .\n$$\nUnder the five-distinct-real-root assumption of the real-case calculation, establish that no critical point of the specified kind occurs.",
           "title": "Topology of singular KdV fibers with nonreal separation coordinates",
-          "value": "The classification determines how the branches of a singular KdV level set meet, including across the discriminant boundary of the separation coordinates. It also identifies when the real-root condition excludes this type of singular level."
+          "value": "Establishing the proposed classification would determine how the branches of a singular KdV level set meet, including across the discriminant boundary of the separation coordinates. It would also determine when the stated real-root condition excludes this type of critical point."
         },
         "zh": {
           "statement": "按第 12 题第一句的要求，对 KdV 动量映射 $\\Phi=(h,f)$ 的奇异纤维作拓扑分类。对每个位于 $w^2-4z<0$ 上方的临界点 $p$，令 $v=\\Phi(p)$，确定具有子空间拓扑的整个纤维 $\\Phi^{-1}(v)$ 的同胚型。题目置于“复情形”一段，也描述该纤维在非实特征值区域内的部分。\n\n要建立的具体分类如下。对实首一五次多项式 $c$，完整纤维及其在 $w^2-4z<0$ 上方的部分均同胚于两张 $\\mathbb R^2$ 各取一点后粘合所得的空间。该空间可显式表示为\n$$\n(\\mathbb R^2\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb R^2)\\ \\subseteq\\ \\mathbb R^2\\times\\mathbb R^2 .\n$$\n还需证明，在原文实区计算所取的五个互异实根条件下，这类临界点不存在。",
           "title": "非实分离坐标处的 KdV 奇异纤维拓扑",
-          "value": "该分类确定 KdV 奇异水平集的各个分支如何相接，并处理分离坐标跨越判别式边界时的整体纤维。它也判定实根条件何时排除这类奇异水平。"
+          "value": "建立题设的拓扑分类将确定 KdV 奇异水平集各分支如何相接，包括跨越分离坐标判别式边界的情形，并判定所述实根条件何时排除这类临界点。"
         }
       },
       "source": {
@@ -32,9 +32,9 @@
         ],
         "locator": "Section 4.2, KdV, The complex case, Problem 12, first sentence, page 30",
         "path": "README.md",
-        "prior_credit": "Bolsinov, Konyaev, and Matveev posed the question at the cited location. The classification stated here comes from a separate written derivation accompanying this import.",
-        "revision": "9a1e521badfe035467b735849e7bda578132f8b5",
-        "sha256": "b8139c569ef2ff158a56dbb279085dc76ceb025fda2653d99ca4f37ffd0e583b"
+        "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the topology question in the first sentence of Problem 12, Section 4.2, page 30 of arXiv:2611.39065v1 (28 November 2026), as an open research problem.",
+        "revision": "292c896d43df3586d263d72b65ebaaa1e6e8b391",
+        "sha256": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d"
       },
       "state": "preparing",
       "target_digest": "c2afe6abe7b41bf5cc3c60c18b2488bdcf6aa58f821f2fb2d1773e9412dde830"
