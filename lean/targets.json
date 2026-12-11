@@ -24,6 +24,30 @@
           "value": "建立题设的拓扑分类将确定 KdV 奇异水平集各分支如何相接，包括跨越分离坐标判别式边界的情形，并判定所述实根条件何时排除这类临界点。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict discriminant test excludes its zero set from the triggering condition and the restricted domain. The full level includes every phase point of that value, including the discriminant boundary.",
+        "correspondence": {
+          "conclusion": "The target asks for a homeomorphism from the full inverse image at the selected value and from its intersection with the open region to the union of two real planes meeting at one point. A separate conjunct asks for exclusion of these critical points when the quintic has five distinct real roots.",
+          "correspondence": "The signs of both integrals, the coordinate order, the rank condition, both fiber domains and the topology of the space agree between the bilingual publication and the frozen Lean statement.",
+          "definitions": "The frozen map uses the real canonical cotangent coordinates of Section 4.1 and the polynomial potential of the KdV case. The spectral test selects the open region described in Section 4.2.",
+          "hypotheses": "The general conditional claim ranges over real monic quintics and every critical phase point in the open nonreal region. The five-distinct-real-root condition is a separate premise for the exclusion claim.",
+          "reviewer": "site-review-kuGryP3c4u15DHzbOwd3Q0Oesnq2zdBPlJNvEZbxRas",
+          "scope": "The source is the first sentence of Problem 12. The second sentence independently concerns a family of nearby regular fibers and its degeneration. The manuscript makes the general and five-real-root readings of the original context explicit.",
+          "source_statement": "The first sentence of Problem 12 in Section 4.2 asks for the topology of singular fibers containing the critical points named in Problem 11."
+        },
+        "dependencies": "Sections 4.1 and 4.2 specify the real KdV system. Problem 11 supplies the critical point condition as the input to Problem 12. The topology and exclusion are the proposed conclusions of this registered proposition.",
+        "domains": "The phase space is the real cotangent bundle of the real plane. Only the separating eigenvalues are nonreal. Each level and each restricted level uses its subspace topology.",
+        "evidence": {
+          "audit_sha256": "3d272ff9f3bb6a46b8f0bf9b7c974a88bc023638f35d93e69332ade61637bfd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d10a62b7aad7efc1611d90eb807a2181d8d5cab7b25e2508e3a7821b7f2e0cb2"
+        },
+        "nonvacuity": "For the quintic obtained by multiplying the variable by the square of its square plus one, the base coordinates zero and one with both momenta zero give a critical point in the open region.",
+        "preparer": "site-publication-292c896d43df3586d263d72b65ebaaa1e6e8b391",
+        "reviewer": "site-review-kuGryP3c4u15DHzbOwd3Q0Oesnq2zdBPlJNvEZbxRas",
+        "source_sha256": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d",
+        "target_digest": "c2afe6abe7b41bf5cc3c60c18b2488bdcf6aa58f821f2fb2d1773e9412dde830"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "292c896d43df3586d263d72b65ebaaa1e6e8b391",
         "sha256": "a2020727dc1a0cbab356fcc152906c0e4b7dabde9889378823041386b2a27f3d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2afe6abe7b41bf5cc3c60c18b2488bdcf6aa58f821f2fb2d1773e9412dde830"
     }
   }
